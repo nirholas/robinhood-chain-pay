@@ -5,7 +5,7 @@ description: Take USDG payments on Robinhood Chain with @three-ws/hood-pay (host
 
 # hood-pay
 
-`@three-ws/hood-pay` (npm, `npm install @three-ws/hood-pay viem`, Node 20+) is human checkout. The customer signs an EIP-3009 `transferWithAuthorization` for exactly the stated amount and recipient. A relayer pays gas and submits it. For agents paying APIs, use the sibling `hood402` package instead.
+`@three-ws/hood-pay` (npm, `npm install @three-ws/hood-pay viem`, Node ^22.20.0 || >=24.5.0) is human checkout. The customer signs an EIP-3009 `transferWithAuthorization` for exactly the stated amount and recipient. A relayer pays gas and submits it. For agents paying APIs, use the sibling `hood402` package instead.
 
 ## Entry points
 

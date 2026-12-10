@@ -1,5 +1,5 @@
 /**
- * hood-pay: Stripe-Checkout-grade USDG payments for Robinhood Chain.
+ * hood-pay: USDG checkout for Robinhood Chain.
  *
  * This root entry exports the payment model: intents, amounts, the EIP-3009
  * authorization and its EIP-712 construction, receipts, and the network

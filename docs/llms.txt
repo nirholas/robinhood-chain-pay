@@ -1,0 +1,16 @@
+# hood-pay
+
+> hood-pay (npm `@three-ws/hood-pay`, repository `robinhood-chain-pay`) is a TypeScript library for accepting USDG on Robinhood Chain (chain ID 4663): an embeddable widget, hosted payment links, a gasless EIP-3009 relay, HMAC-signed webhooks and an on-chain receipt verifier.
+
+## Docs
+
+- [Docs site](https://nirholas.github.io/robinhood-chain-pay/): overview, quickstart, states, verification
+- [README](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/README.md): full reference, including the FAQ
+- [Full text for LLMs](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/llms-full.txt): the README inlined
+- [AGENTS.md](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/AGENTS.md): build, test and rules for coding agents
+
+## Project
+
+- [Source](https://github.com/nirholas/robinhood-chain-pay)
+- [npm package](https://www.npmjs.com/package/@three-ws/hood-pay)
+- [hood402](https://github.com/nirholas/robinhood-chain-x402): the HTTP 402 sibling for agents paying APIs

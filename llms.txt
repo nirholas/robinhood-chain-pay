@@ -1,6 +1,6 @@
 # robinhood-chain-pay
 
-> Stripe-Checkout-grade USDG payments for Robinhood Chain: embeddable widget, hosted payment links, merchant verification library. npm: hood-pay.
+> hood-pay (npm `@three-ws/hood-pay`, repository `robinhood-chain-pay`) is a TypeScript library for accepting USDG on Robinhood Chain (chain ID 4663): an embeddable widget, hosted payment links, a gasless EIP-3009 relay, HMAC-signed webhooks and an on-chain receipt verifier.
 
 robinhood-chain-pay is an open-source repository by nirholas, part of the three.ws ecosystem.
 
@@ -8,6 +8,7 @@ robinhood-chain-pay is an open-source repository by nirholas, part of the three.
 
 - [README](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/README.md): install, usage and reference
 - [Why gasless checkout is possible here, and how we know](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/README.md#why-gasless-checkout-is-possible-here-and-how-we-know)
+- [What hood-pay does not do](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/README.md#what-hood-pay-does-not-do)
 - [Install](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/README.md#install)
 - [Merchant quickstart](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/README.md#merchant-quickstart)
 - [Widget quickstart](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/README.md#widget-quickstart)
@@ -15,6 +16,7 @@ robinhood-chain-pay is an open-source repository by nirholas, part of the three.
 - [Webhooks](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/README.md#webhooks)
 - [API](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/README.md#api)
 - [Examples](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/README.md#examples)
+- [FAQ](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/README.md#faq)
 - [AGENTS.md](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/AGENTS.md): guidance for coding agents
 - [Full text for LLMs](https://github.com/nirholas/robinhood-chain-pay/blob/HEAD/llms-full.txt): the README inlined
 
@@ -24,5 +26,6 @@ robinhood-chain-pay is an open-source repository by nirholas, part of the three.
 - [Issues](https://github.com/nirholas/robinhood-chain-pay/issues)
 - [Discussions](https://github.com/nirholas/robinhood-chain-pay/discussions)
 - [Homepage](https://nirholas.github.io/robinhood-chain-pay/)
+- [npm package](https://www.npmjs.com/package/@three-ws/hood-pay)
 - [three.ws](https://three.ws): the platform this is part of
 - [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)

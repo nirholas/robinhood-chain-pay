@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hood-pay: Stripe-Checkout-grade USDG payments for Robinhood Chain</title>
-<meta name="description" content="Embeddable widget, hosted payment links, gasless EIP-3009 relay, HMAC webhooks, and standalone on-chain receipt verification for USDG on Robinhood Chain (chain 4663).">
+<title>hood-pay: USDG checkout for Robinhood Chain (npm @three-ws/hood-pay)</title>
+<meta name="description" content="hood-pay is a TypeScript library for accepting USDG on Robinhood Chain (chain 4663): embeddable widget, hosted payment links, gasless EIP-3009 relay, signed webhooks and on-chain receipt verification.">
+<link rel="canonical" href="https://nirholas.github.io/robinhood-chain-pay/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hood-pay">
+<meta property="og:title" content="hood-pay: USDG checkout for Robinhood Chain (npm @three-ws/hood-pay)">
+<meta property="og:description" content="Accept USDG on Robinhood Chain with a widget, payment links, a gasless relay, signed webhooks and receipts anyone can verify on-chain.">
+<meta property="og:url" content="https://nirholas.github.io/robinhood-chain-pay/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="hood-pay: USDG checkout for Robinhood Chain (npm @three-ws/hood-pay)">
+<meta name="twitter:description" content="Accept USDG on Robinhood Chain with a widget, payment links, a gasless relay, signed webhooks and receipts anyone can verify on-chain.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "hood-pay", "description": "TypeScript library for USDG checkout on Robinhood Chain: widget, payment links, gasless EIP-3009 relay, HMAC webhooks, on-chain receipt verification.", "codeRepository": "https://github.com/nirholas/robinhood-chain-pay", "programmingLanguage": "TypeScript", "url": "https://nirholas.github.io/robinhood-chain-pay/", "author": {"@type": "Person", "name": "nirholas", "url": "https://github.com/nirholas"}}
+</script>
 <link rel="stylesheet" href="./site.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
 </head>
@@ -322,6 +334,19 @@ console.log(formatVerification(result))</code></pre>
     <div class="card"><h3><code>hood-pay/client</code></h3><p>Browser SDK: wallet discovery, signing, one snapshot per state.</p></div>
     <div class="card"><h3><code>hood-pay/widget</code></h3><p>The <code>&lt;hood-pay-button&gt;</code> element, plus a React wrapper.</p></div>
     <div class="card"><h3><code>hood-pay/verify</code></h3><p>Standalone on-chain verification. Needs only an RPC URL.</p></div>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <h2>FAQ</h2>
+  <p class="sub">Short answers. The README has the full reference.</p>
+  <div class="grid">
+    <div class="card"><h3>What is hood-pay?</h3><p>A TypeScript package, npm <code>@three-ws/hood-pay</code>, for accepting USDG on Robinhood Chain (chain 4663) with a widget, payment links, a gasless relay, signed webhooks and an on-chain receipt verifier.</p></div>
+    <div class="card"><h3>Does the customer pay gas?</h3><p>No. USDG supports EIP-3009, so the customer signs one message and the merchant's relayer submits it and pays the gas.</p></div>
+    <div class="card"><h3>Can a customer overpay or pay twice?</h3><p>No. The amount must match the intent exactly and the on-chain nonce is consumed on use.</p></div>
+    <div class="card"><h3>How is a payment verified?</h3><p><code>verifyReceipt</code> runs six checks against chain state using only an RPC URL. Fulfil on the webhook or a verified receipt, never on a browser event.</p></div>
+    <div class="card"><h3>How are webhooks signed?</h3><p>HMAC-SHA-256 over <code>timestamp.rawBody</code> in the <code>Hood-Pay-Signature</code> header, with a 300 second replay window by default.</p></div>
+    <div class="card"><h3>Which Node versions?</h3><p><code>^22.20.0 || &gt;=24.5.0</code>. <code>viem</code> is a peer dependency.</p></div>
   </div>
 </section>
 

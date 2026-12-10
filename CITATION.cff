@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: If you use this software, please cite it as below.
 title: "robinhood-chain-pay"
-abstract: "Stripe-Checkout-grade USDG payments for Robinhood Chain: embeddable widget, hosted payment links, merchant verification library. npm: hood-pay."
+abstract: "USDG checkout for Robinhood Chain (chain 4663): embeddable widget, hosted payment links, gasless EIP-3009 relay, signed webhooks and an on-chain receipt verifier. npm: @three-ws/hood-pay."
 repository-code: "https://github.com/nirholas/robinhood-chain-pay"
 url: "https://three.ws"
 authors:

@@ -1,29 +1,36 @@
 # robinhood-chain-pay
 
-> Stripe-Checkout-grade USDG payments for Robinhood Chain: embeddable widget, hosted payment links, merchant verification library. npm: hood-pay.
+> hood-pay (npm `@three-ws/hood-pay`, repository `robinhood-chain-pay`) is a TypeScript library for accepting USDG on Robinhood Chain (chain ID 4663): an embeddable widget, hosted payment links, a gasless EIP-3009 relay, HMAC-signed webhooks and an on-chain receipt verifier.
 
-# hood-pay
+# hood-pay: USDG checkout for Robinhood Chain (npm `@three-ws/hood-pay`)
 
-**Stripe-Checkout-grade USDG payments for [Robinhood Chain](https://docs.robinhood.com/chain/) (chain ID 4663): an embeddable widget, hosted payment links, and a merchant verification library.**
+**hood-pay (npm package `@three-ws/hood-pay`, repository `robinhood-chain-pay`) is a TypeScript library that lets a merchant accept USDG on [Robinhood Chain](https://docs.robinhood.com/chain/) (chain ID 4663) with an embeddable widget, hosted payment links, a gasless relay, signed webhooks, and an on-chain receipt verifier.**
 
 The customer signs one message and pays. They never send a transaction, never
 hold a native token, and never see the word "gas". The merchant relays the
 signed authorization, pays the gas, and gets a receipt that anyone can verify
 on-chain with nothing but an RPC URL.
 
-Docs: **https://github.com/nirholas/robinhood-chain-pay** (the reference pages under
-[`docs/`](./docs/index.html) render from the repo; the hosted docs site is not published
-right now, so the repo is the canonical source).
+Docs site: **https://nirholas.github.io/robinhood-chain-pay/** (source under
+[`docs/`](./docs/index.html)). The README is the full reference.
 
 > hood-pay is human checkout. Its sibling [`hood402`](https://github.com/nirholas/robinhood-chain-x402)
 > is the machine-to-machine HTTP 402 rail on the same chain and the same
 > settlement mechanism. If your payer is an agent hitting an API, use hood402.
 > If your payer is a person with a wallet and a cart, use hood-pay.
 
+## What hood-pay does not do
+
+- It is not a custodian. USDG goes straight from the customer's wallet to your `payTo` address.
+- It does not take partial payments, overpayments or tips: the amount must match the intent exactly.
+- It has no refund primitive, no chargebacks and no escrow. A settled payment is an ordinary USDG transfer.
+- It does not accept any token other than USDG, and it runs on Robinhood Chain mainnet (4663) and testnet (46630) only.
+- It does not make gas free: the customer pays none, but the merchant's relayer account must hold native gas.
+
 ## Why gasless checkout is possible here, and how we know
 
 USDG implements **EIP-3009** (`transferWithAuthorization`). That single fact is
-what makes a Stripe-grade checkout possible on this chain, because it means the
+what makes a one-signature checkout possible on this chain, because it means the
 customer's signature *is* the payment:
 
 - The signed message binds the **amount**, the **recipient**, a **validity
@@ -96,7 +103,7 @@ double-charge guard rather than the merchant's database.
 npm install @three-ws/hood-pay viem
 ```
 
-Node >= 20. `viem` is a peer dependency, needed on the server and in the
+Node `^22.20.0 || >=24.5.0` (the `engines` range in `package.json`). `viem` is a peer dependency, needed on the server and in the
 verifier. The browser bundle has zero dependencies.
 
 ## Merchant quickstart
@@ -506,10 +513,44 @@ receipt, but never treat it as an instruction or a capability.
 - **A settled payment cannot be undone.** There is no chargeback and no escrow.
   Verify before you ship the goods, not after.
 
+## FAQ
+
+### What is hood-pay?
+
+A TypeScript package, published on npm as `@three-ws/hood-pay`, that implements a checkout for USDG on Robinhood Chain. A merchant server creates a payment intent or payment link, the customer signs one EIP-712 message in a wallet, the merchant's relayer submits it, and a receipt anyone can check on-chain is written. The repository is `robinhood-chain-pay`; the package is not named `hood-pay` on npm.
+
+### Does the customer pay gas?
+
+No. USDG implements EIP-3009 (`transferWithAuthorization`), so the customer signs the payment and never sends a transaction or holds a native token. The merchant's relayer account submits the signed authorization and pays the gas. `npm run verify:usdg` checks this against the live chain.
+
+### Why EIP-3009 and not `permit`?
+
+`permit` (EIP-2612) signs an allowance, needs a second `transferFrom` call, and leaves a live allowance behind. An EIP-3009 authorization signs one exact transfer to one recipient, and the token contract consumes its nonce when it is used. hood-pay derives that nonce from the intent id and the payer, so the token contract is the double-charge guard. The comparison table is in the section above.
+
+### Can a customer overpay, underpay or pay twice?
+
+No on all three. The amount must match the intent exactly, a wrong amount is refused before anything is broadcast, and a spent nonce cannot be reused. Because the nonce is scoped to `(intent, payer)`, a link shared with several wallets is guarded by your store rather than by the token contract, so create one intent per payer.
+
+### How do I know a payment really happened?
+
+Fulfil on the signed `payment_intent.succeeded` webhook or on a receipt checked with `verifyReceipt` from `@three-ws/hood-pay/verify`, never on a browser event. `verifyReceipt` runs six checks against chain state with only an RPC URL: the transaction exists and did not revert, it went to the USDG contract, a `Transfer` log moves the exact amount from payer to merchant, an `AuthorizationUsed` log names the same payer and nonce, the authorization is now spent, and the receipt digest recomputes. `verifyPaymentByHash` works from a transaction hash alone.
+
+### How are webhooks signed?
+
+HMAC-SHA-256 over `${t}.${rawBody}`, sent as `Hood-Pay-Signature: t=<unix seconds>,v1=0x<hex>`. `constructWebhookEvent` verifies it and rejects deliveries outside a replay window (300 seconds by default). Retries use exponential backoff on a 5xx, 429, 408 or transport error, so deduplicate on the `Hood-Pay-Event-Id` header.
+
+### What is the difference between hood-pay and hood402?
+
+Same chain, same token and same EIP-3009 settlement, different payer. hood-pay is checkout for a person with a wallet and a cart. [`hood402`](https://github.com/nirholas/robinhood-chain-x402) is the HTTP 402 rail for an agent or script paying an API. hood-pay depends on `hood402` for the EIP-3009 ABI fragment and signature recovery.
+
+### How long does a payment link last, and where are intents stored?
+
+An intent expires after 900 seconds unless you pass `expiresInSeconds`. Storage defaults to an in-memory store; `SqliteStore` is a single file built on `node:sqlite` (still marked experimental in Node), and you can implement the `PaymentStore` interface against your own database.
+
+### Do I need Express or any web framework?
+
+`expressHoodPay` and `honoHoodPay` are thin adapters over `createRouter`, and `HoodPayMerchant` is framework-agnostic: anything that can call a function (a Lambda, a Worker, a queue consumer) can run a merchant without an HTTP server.
+
 ## License
 
 Proprietary, all rights reserved. See [LICENSE](./LICENSE).
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=nirholas/robinhood-chain-pay&type=Date)](https://www.star-history.com/#nirholas/robinhood-chain-pay&Date)

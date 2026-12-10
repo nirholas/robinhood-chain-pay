@@ -12,7 +12,7 @@
  *    the gas, and cannot alter the amount, the recipient, or the deadline,
  *    because all three are bound inside the signature.
  *
- * That combination is what makes a Stripe-grade checkout possible here: the
+ * That combination is what makes a one-signature checkout possible here: the
  * customer experience is "approve a popup", not "fund a wallet with gas, wait
  * for a transaction, hope it does not get stuck".
  *

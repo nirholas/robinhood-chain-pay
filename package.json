@@ -1,7 +1,7 @@
 {
   "name": "@three-ws/hood-pay",
   "version": "0.1.1",
-  "description": "Stripe-Checkout-grade USDG payments for Robinhood Chain (chain 4663). Embeddable widget, hosted payment links, gasless EIP-3009 relay, HMAC webhooks, and a standalone merchant receipt-verification library.",
+  "description": "USDG checkout for Robinhood Chain (chain 4663): embeddable widget, hosted payment links, gasless EIP-3009 relay, HMAC-signed webhooks and a standalone on-chain receipt verifier.",
   "keywords": [
     "robinhood",
     "robinhood-chain",
@@ -16,7 +16,14 @@
     "widget",
     "web-component",
     "webhooks",
-    "viem"
+    "viem",
+    "evm",
+    "web3",
+    "express",
+    "hono",
+    "eip-712",
+    "receipt-verification",
+    "x402"
   ],
   "license": "SEE LICENSE IN LICENSE",
   "author": "nirholas (https://x.com/nichxbt)",
@@ -24,7 +31,7 @@
     "type": "git",
     "url": "git+https://github.com/nirholas/robinhood-chain-pay.git"
   },
-  "homepage": "https://github.com/nirholas/robinhood-chain-pay",
+  "homepage": "https://nirholas.github.io/robinhood-chain-pay/",
   "bugs": {
     "url": "https://github.com/nirholas/robinhood-chain-pay/issues"
   },
